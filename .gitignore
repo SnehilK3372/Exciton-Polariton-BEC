@@ -68,3 +68,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Solver binaries
+CN/polariton_cn
+DP/polariton_dp
+__pycache__/

@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  solvers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (warnings are errors)
+        run: |
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror CN/polariton_cn.cpp -o CN/polariton_cn
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror DP/polariton_dp.cpp -o DP/polariton_dp
+      - name: Run both solvers
+        run: |
+          (cd CN && ./polariton_cn)
+          (cd DP && ./polariton_dp)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cross-check CN against DP
+        run: |
+          pip install -q numpy
+          python validate.py
